@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Lib Connect</title>
+  <link rel="icon" type="image/png" href="/icons/audio.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="/icons/audio.png" alt="Logo" class="brand-logo" />
+        <div>
+          <div class="brand-title">
+            <span id="appTitle">Book Lib Connect</span>
+            <span class="badge-version" id="appVersion">v0.14.1</span>
+          </div>
+          <div class="status-line">
+            <span id="statusDot" class="status-dot"></span>
+            <span id="statusText" data-i18n="connecting">Connecting to local server…</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="profile-pill" id="activeProfilePill" data-i18n-title="activeProfileTitle" title="Active Audible profile">
+          <span class="profile-pill-label" data-i18n="profileLabel">Profile:</span>
+          <strong id="activeProfileName" data-i18n="none">None</strong>
+        </div>
+        <button class="btn btn-secondary" id="btnProfiles" data-i18n="profilesBtn">Profiles…</button>
+        <a class="btn btn-ghost" href="/manual.html" target="_blank" rel="noopener" data-i18n="manualBtn">Manual</a>
+        <button class="btn btn-ghost" id="btnAbout" data-i18n="aboutBtn">About</button>
+        <button class="btn btn-ghost btn-sm" id="btnLangToggle" title="Switch language / Changer de langue">EN / FR</button>
+        <button class="btn btn-danger-outline" id="btnQuit" data-i18n="quitBtn" data-i18n-title="quitTitle" title="Stop local Book Lib Connect server">Quit</button>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="workspace">
+      <!-- Settings Sidebar -->
+      <aside class="sidebar">
+        <section class="card">
+          <h2 class="card-title" data-i18n="downloadSettingsTitle">Download Settings</h2>
+
+          <div class="field-group">
+            <label for="selQuality" data-i18n="audioQualityLabel">Audio download quality</label>
+            <select id="selQuality" class="input">
+              <option value="Normal" data-i18n="qualityNormal">Normal</option>
+              <option value="High" data-i18n="qualityHigh">High</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="selSort" data-i18n="initialSortingLabel">Initial library sorting</label>
+            <select id="selSort" class="input">
+              <option value="state_date" data-i18n="sortStateDate">State, purchase date</option>
+              <option value="date" data-i18n="sortDate">Purchase date</option>
+              <option value="author_title" data-i18n="sortAuthorTitle">Author, title</option>
+              <option value="author_date" data-i18n="sortAuthorDate">Author, purchase date</option>
+              <option value="title_author" data-i18n="sortTitleAuthor">Title, author</option>
+            </select>
+          </div>
+
+          <div class="checkbox-list">
+            <label class="checkbox-item">
+              <input type="checkbox" id="chkAutoRefresh" />
+              <span data-i18n="autoConnect">Auto connect</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" id="chkAutoUpdate" />
+              <span data-i18n="autoUpdateLib">Auto update book library</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" id="chkMultiPart" />
+              <span data-i18n="multiPartDownload">Multi-part download</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" id="chkAdult" />
+              <span data-i18n="adultProducts">Include adult products</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" id="chkHideUnavail" />
+              <span data-i18n="hideUnavailable">Hide unavailable titles</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" id="chkKeepEncrypted" />
+              <span data-i18n="keepEncrypted">Keep encrypted files (.aaxc)</span>
+            </label>
+          </div>
+
+          <div class="field-group">
+            <label for="txtDownloadDir" data-i18n="downloadFolderLabel">Download folder (.m4b)</label>
+            <div class="folder-row">
+              <input type="text" id="txtDownloadDir" class="input" placeholder="~/Music/Audible/Download" />
+              <button class="btn btn-secondary btn-sm" id="btnPickDownloadDir" data-i18n="chooseBtn" data-i18n-title="chooseFinderTitle" title="Choose in Finder">Choose…</button>
+              <button class="btn btn-ghost btn-sm" id="btnRevealDownloadDir" data-i18n-title="revealFinderTitle" title="Reveal in Finder">Finder</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title" data-i18n="albumSectionTitle">Audio Album Output (Music App)</h2>
+          <div class="field-group">
+            <label for="selAlbumFormat" data-i18n="albumFormatLabel">Additional output (.m4b always kept)</label>
+            <select id="selAlbumFormat" class="input">
+              <option value="M4aAlbum" data-i18n="fmtM4aAlbum">Chapter .m4a album (Recommended — lossless)</option>
+              <option value="Mp3Album" data-i18n="fmtMp3Album">Chapter .mp3 album (Universal)</option>
+              <option value="M4aSingle" data-i18n="fmtM4aSingle">Single .m4a file (lossless)</option>
+              <option value="Mp3Single" data-i18n="fmtMp3Single">Single .mp3 file</option>
+              <option value="None" data-i18n="fmtNone">None (.m4b only)</option>
+            </select>
+          </div>
+          <div class="muted" id="lblAlbumHint"></div>
+          <div class="field-group mt-xs" id="albumDirGroup">
+            <label for="txtAlbumDir" data-i18n="albumFolderLabel">Albums folder (optional)</label>
+            <div class="folder-row">
+              <input type="text" id="txtAlbumDir" class="input" data-i18n-placeholder="albumFolderPlaceholder" placeholder="Same folder as downloads" />
+              <button class="btn btn-secondary btn-sm" id="btnPickAlbumDir" data-i18n="chooseBtn" data-i18n-title="chooseFinderTitle" title="Choose in Finder">Choose…</button>
+              <button class="btn btn-ghost btn-sm" id="btnRevealAlbumDir" data-i18n-title="revealFinderTitle" title="Reveal in Finder">Finder</button>
+            </div>
+          </div>
+          <label class="checkbox-item" id="lblAutoImportMusic">
+            <input type="checkbox" id="chkAutoImportMusic" />
+            <span data-i18n="autoImportMusic">Auto open / import in Music app</span>
+          </label>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title" data-i18n="exportSectionTitle">AAX Audio Converter Export</h2>
+          <label class="checkbox-item">
+            <input type="checkbox" id="chkExportAax" />
+            <span data-i18n="exportAsAax">Export as .aax (+ metadata)</span>
+          </label>
+          <div class="field-group" id="exportDirGroup">
+            <label for="txtExportDir" data-i18n="exportFolderLabel">Export folder (.aax)</label>
+            <div class="folder-row">
+              <input type="text" id="txtExportDir" class="input" placeholder="~/Music/Audible/Export" />
+              <button class="btn btn-secondary btn-sm" id="btnPickExportDir" data-i18n="chooseBtn" data-i18n-title="chooseFinderTitle" title="Choose in Finder">Choose…</button>
+              <button class="btn btn-ghost btn-sm" id="btnRevealExportDir" data-i18n-title="revealFinderTitle" title="Reveal in Finder">Finder</button>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Main Panel -->
+      <main class="main-content">
+        <!-- Navigation Tabs -->
+        <div class="tabs-bar">
+          <button class="tab-btn active" data-tab="library" id="tabLibrary">
+            <span data-i18n="tabLibrary">Library</span> <span class="tab-badge" id="badgeLibraryCount">0</span>
+          </button>
+          <button class="tab-btn" data-tab="queue" id="tabQueue">
+            <span data-i18n="tabQueue">Download Queue</span> <span class="tab-badge accent" id="badgeQueueCount">0</span>
+          </button>
+          <div class="tabs-spacer"></div>
+          <button class="btn btn-ghost btn-sm" id="btnOpenWizard" data-i18n="setupWizardBtn">Setup Assistant</button>
+        </div>
+
+        <!-- LIBRARY TAB -->
+        <section id="viewLibrary" class="tab-view active">
+          <div class="toolbar">
+            <input type="search" id="txtLibrarySearch" class="input search-input" data-i18n-placeholder="searchPlaceholder" placeholder="Search by title, author, narrator, or series…" />
+            <div class="toolbar-actions">
+              <button class="btn btn-primary btn-sm" id="btnAddSelected" disabled data-i18n="addSelectedBtn">Add selected</button>
+              <button class="btn btn-secondary btn-sm" id="btnRemSelected" disabled data-i18n="remSelectedBtn">Remove</button>
+              <button class="btn btn-ghost btn-sm" id="btnRemAll" disabled data-i18n="remAllBtn">Remove all</button>
+              <span class="selection-counter" id="lblSelectionCounter"></span>
+              <button class="btn btn-secondary btn-sm" id="btnResync" data-i18n="resyncBtn">Resync…</button>
+            </div>
+          </div>
+
+          <div class="library-split">
+            <div class="table-container">
+              <table class="data-table" id="tblLibrary">
+                <thead>
+                  <tr>
+                    <th class="col-check"><input type="checkbox" id="chkSelectAllLib" data-i18n-title="selectAllTitle" title="Select / deselect all" /></th>
+                    <th class="col-state sortable" data-sort="state" data-i18n="colState">State</th>
+                    <th class="sortable" data-sort="title" data-i18n="colTitle">Title</th>
+                    <th class="sortable" data-sort="author" data-i18n="colAuthor">Author</th>
+                    <th class="sortable" data-sort="durationSeconds" data-i18n="colDuration">Duration</th>
+                    <th class="sortable" data-sort="year" data-i18n="colYear">Year</th>
+                    <th class="sortable" data-sort="narrator" data-i18n="colNarrator">Narrator</th>
+                    <th class="sortable" data-sort="series" data-i18n="colSeries">Series</th>
+                    <th class="sortable" data-sort="genre" data-i18n="colGenre">Genre</th>
+                    <th class="col-adult hidden" data-sort="adult" data-i18n="colAdult">Adult</th>
+                    <th class="sortable" data-sort="parts" data-i18n="colParts">Parts</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyLibrary">
+                  <tr><td colspan="11" class="empty-cell" data-i18n="emptyLibNoProfile">Connect an Audible profile to view your library.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Book Details Pane -->
+            <div class="book-detail-pane" id="bookDetailPane">
+              <div class="detail-empty" id="detailEmpty" data-i18n="detailEmpty">
+                Select a book in the library to view its cover art, summary, and full metadata.
+              </div>
+              <div class="detail-content hidden" id="detailContent">
+                <div class="detail-cover-col">
+                  <img id="detailCover" class="detail-cover" alt="Book cover" />
+                  <div id="detailCoverPlaceholder" class="detail-cover-placeholder hidden" data-i18n="noCover">No cover</div>
+                </div>
+                <div class="detail-summary-col">
+                  <h3 id="detailTitle" class="detail-title"></h3>
+                  <div id="detailSubtitle" class="detail-meta-sub"></div>
+                  <div class="detail-actions hidden" id="detailActions">
+                    <button class="btn btn-primary btn-sm hidden" id="btnDetailConvertAlbum" data-i18n="convertAlbumNowBtn">Generate album now</button>
+                    <button class="btn btn-secondary btn-sm hidden" id="btnDetailOpenMusic" data-i18n="openInMusicBtn">Open in Music</button>
+                    <button class="btn btn-ghost btn-sm hidden" id="btnDetailRevealAlbum" data-i18n="revealAlbumBtn">Reveal album (Finder)</button>
+                  </div>
+                  <div id="detailSummary" class="detail-summary"></div>
+                </div>
+                <div class="detail-props-col">
+                  <table class="props-table" id="detailPropsTable">
+                    <tbody id="detailPropsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- QUEUE TAB -->
+        <section id="viewQueue" class="tab-view">
+          <div class="toolbar">
+            <div class="toolbar-actions">
+              <button class="btn btn-primary" id="btnRunJob" disabled data-i18n="runJobBtn">Run</button>
+              <button class="btn btn-danger" id="btnAbortJob" disabled data-i18n="abortJobBtn">Abort</button>
+              <button class="btn btn-secondary btn-sm" id="btnRemoveQueueSelected" disabled data-i18n="removeQueueSelectedBtn">Remove selected</button>
+              <button class="btn btn-ghost btn-sm" id="btnGoToLibrary" data-i18n="chooseMoreBooksBtn">Browse library…</button>
+            </div>
+          </div>
+
+          <div class="table-container queue-table-wrap">
+            <table class="data-table" id="tblQueue">
+              <thead>
+                <tr>
+                  <th class="col-check"><input type="checkbox" id="chkSelectAllQueue" checked /></th>
+                  <th class="col-state" data-i18n="colState">State</th>
+                  <th data-i18n="colTitle">Title</th>
+                  <th data-i18n="colAuthor">Author</th>
+                  <th data-i18n="colFileSize">File size</th>
+                  <th data-i18n="colDuration">Duration</th>
+                  <th data-i18n="colYear">Year</th>
+                  <th data-i18n="colNarrator">Narrator</th>
+                  <th data-i18n="colSampleRate">Sample rate</th>
+                  <th data-i18n="colBitRate">Bit rate</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyQueue">
+                <tr><td colspan="10" class="empty-cell" data-i18n="emptyQueue">No books queued. Add titles from the Library tab.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Progress Panel -->
+          <div class="progress-panel card">
+            <div class="progress-row">
+              <span class="progress-label" data-i18n="progDownload">Download</span>
+              <div class="progress-track"><div class="progress-fill" id="barDownload"></div></div>
+              <span class="progress-value" id="valDownload">0 %</span>
+            </div>
+            <div class="progress-row">
+              <span class="progress-label" data-i18n="progDecrypt">Decrypt (.m4b)</span>
+              <div class="progress-track"><div class="progress-fill decrypt" id="barDecrypt"></div></div>
+              <span class="progress-value" id="valDecrypt">0 %</span>
+            </div>
+            <div class="progress-row">
+              <span class="progress-label" data-i18n="progExport">Album Conversion / Export</span>
+              <div class="progress-track"><div class="progress-fill export" id="barExport"></div></div>
+              <span class="progress-value" id="valExport">0 %</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Profiles Modal -->
+  <div class="modal-backdrop hidden" id="modalProfiles">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 data-i18n="profilesModalTitle">Audible Profiles</h3>
+        <button class="modal-close" data-close="modalProfiles">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="profiles-list-header">
+          <span data-i18n="registeredAccounts">Registered accounts</span>
+          <label class="checkbox-item">
+            <input type="checkbox" id="chkEncryptConfig" />
+            <span data-i18n="encryptTokens">Encrypt tokens locally</span>
+          </label>
+        </div>
+        <div id="profilesList" class="profiles-list"></div>
+
+        <hr class="divider" />
+
+        <div class="new-profile-section">
+          <h4 data-i18n="addNewProfileTitle">Add a new Audible profile</h4>
+          <p class="help-text" data-i18n="addNewProfileHelp">
+            Sign-in happens directly on Amazon/Audible in your web browser: the app never sees your password.
+          </p>
+          <div class="form-row">
+            <div class="field-group">
+              <label for="selNewRegion" data-i18n="regionLabel">Audible region</label>
+              <select id="selNewRegion" class="input">
+                <option value="fr">France (audible.fr)</option>
+                <option value="us">United States (audible.com)</option>
+                <option value="uk">United Kingdom (audible.co.uk)</option>
+                <option value="de">Germany (audible.de)</option>
+                <option value="ca">Canada (audible.ca)</option>
+                <option value="it">Italy (audible.it)</option>
+                <option value="es">Spain (audible.es)</option>
+                <option value="au">Australia (audible.com.au)</option>
+                <option value="in">India (audible.in)</option>
+                <option value="jp">Japan (audible.co.jp)</option>
+                <option value="br">Brazil (audible.com.br)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="txtNewAlias" data-i18n="aliasLabel">Account alias (optional)</label>
+              <input type="text" id="txtNewAlias" class="input" data-i18n-placeholder="aliasPlaceholder" placeholder="e.g. Main account" />
+            </div>
+          </div>
+
+          <label class="checkbox-item hidden" id="lblPreAmazon">
+            <input type="checkbox" id="chkPreAmazon" />
+            <span data-i18n="preAmazonLabel">Legacy pre-Amazon Audible account (username without e-mail)</span>
+          </label>
+
+          <div class="step-box">
+            <div class="step-actions">
+              <button class="btn btn-primary btn-sm" id="btnGenLoginUrl" data-i18n="genLoginUrlBtn">1. Generate Audible login link</button>
+              <a class="btn btn-secondary btn-sm hidden" id="lnkOpenLoginUrl" href="#" target="_blank" rel="noopener" data-i18n="openBrowserBtn">2. Open in browser</a>
+              <button class="btn btn-ghost btn-sm hidden" id="btnCopyLoginUrl" data-i18n="copyLinkBtn">Copy link</button>
+            </div>
+            <input type="text" id="txtGeneratedUrl" class="input hidden" readonly />
+            <p class="help-text hidden" id="loginInstructions" data-i18n="loginInstructions">
+              Sign in on the Amazon page that opens. Once redirected to a blank or "Page not found" URL containing "maplanding", copy the full address bar URL and paste it below:
+            </p>
+            <div class="paste-url-row hidden" id="pasteUrlRow">
+              <input type="text" id="txtFinalRedirectUrl" class="input" data-i18n-placeholder="pasteUrlPlaceholder" placeholder="3. Paste the final redirected URL here…" />
+              <button class="btn btn-primary btn-sm" id="btnCompleteLogin" data-i18n="completeLoginBtn">Register profile</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close="modalProfiles" data-i18n="closeBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Setup Wizard Modal -->
+  <div class="modal-backdrop hidden" id="modalWizard">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 data-i18n="wizardTitle">Initial Setup — Book Lib Connect</h3>
+        <button class="modal-close" data-close="modalWizard">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="help-text" data-i18n="wizardIntro">Configure your Audible account and destination folders on Mac to get started.</p>
+        <div class="wizard-item">
+          <div>
+            <strong data-i18n="wizStep1">1. Audible account</strong>
+            <div class="muted" id="wizProfileStatus"></div>
+          </div>
+          <button class="btn btn-primary btn-sm" id="btnWizProfile" data-i18n="wizConfigProfileBtn">Configure profile…</button>
+        </div>
+        <div class="wizard-item">
+          <div>
+            <strong data-i18n="wizStep2">2. Download folder (.m4b)</strong>
+            <div class="muted" id="wizDownloadDir"></div>
+          </div>
+          <div class="inline-actions">
+            <button class="btn btn-secondary btn-sm" id="btnWizDefaultDl" data-i18n="wizUseDefaultBtn">Use ~/Music/Audible</button>
+            <button class="btn btn-secondary btn-sm" id="btnWizPickDl" data-i18n="chooseBtn">Choose…</button>
+          </div>
+        </div>
+        <div class="wizard-item">
+          <div>
+            <strong data-i18n="wizStep3">3. Optional .aax export</strong>
+            <div class="muted" data-i18n="wizStep3Help">Only needed for AAX Audio Converter. Decrypted .m4b files (and optional .m4a albums) are created automatically.</div>
+            <label class="checkbox-item mt-xs">
+              <input type="checkbox" id="chkWizExport" />
+              <span data-i18n="wizEnableExport">Enable .aax export</span>
+            </label>
+          </div>
+          <button class="btn btn-secondary btn-sm hidden" id="btnWizPickExport" data-i18n="chooseFolderBtn">Choose folder…</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-ghost" href="/manual.html" target="_blank" rel="noopener" data-i18n="openManualBtn">Open manual</a>
+        <button class="btn btn-primary" id="btnWizFinish" data-i18n="finishBtn">Finish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resync Modal -->
+  <div class="modal-backdrop hidden" id="modalResync">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 data-i18n="resyncModalTitle">Resync Library</h3>
+        <button class="modal-close" data-close="modalResync">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="help-text" data-i18n="resyncModalHelp">
+          A quick update fetches only new purchases since the last sync. A full resync reloads your entire Audible catalog.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close="modalResync" data-i18n="cancelBtn">Cancel</button>
+        <button class="btn btn-secondary" id="btnResyncIncremental" data-i18n="resyncQuickBtn">Quick update</button>
+        <button class="btn btn-primary" id="btnResyncFull" data-i18n="resyncFullBtn">Full resync</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Prompt Modal (Missing Files Check) -->
+  <div class="modal-backdrop hidden" id="modalPrompt">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="promptTitle" data-i18n="confirmTitle">Confirmation</h3>
+      </div>
+      <div class="modal-body">
+        <p id="promptMessage" class="help-text"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="btnPromptCancel" data-i18n="ignoreBtn">Ignore</button>
+        <button class="btn btn-secondary" id="btnPromptNo" data-i18n="sessionOnlyBtn">Current session only</button>
+        <button class="btn btn-primary" id="btnPromptYes" data-i18n="updateDbBtn">Update database</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Modal -->
+  <div class="modal-backdrop hidden" id="modalAbout">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 data-i18n="aboutModalTitle">About Book Lib Connect</h3>
+        <button class="modal-close" data-close="modalAbout">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="about-header">
+          <img src="/icons/audio.png" alt="Logo" width="48" height="48" />
+          <div>
+            <strong>Book Lib Connect</strong>
+            <div class="muted" id="aboutVersion"></div>
+            <div class="muted" id="aboutPlatform"></div>
+          </div>
+        </div>
+        <div class="about-paths">
+          <div>
+            <span class="muted" data-i18n="dataDirLabel">Data & SQLite database:</span>
+            <div class="path-row">
+              <code id="aboutDataDir"></code>
+              <button class="btn btn-ghost btn-sm" id="btnRevealDataDir">Finder</button>
+            </div>
+          </div>
+          <div>
+            <span class="muted" data-i18n="logDirLabel">Logs:</span>
+            <div class="path-row">
+              <code id="aboutLogDir"></code>
+              <button class="btn btn-ghost btn-sm" id="btnRevealLogDir">Finder</button>
+            </div>
+          </div>
+        </div>
+        <p class="help-text mt-sm" data-i18n="aboutDesc">
+          Open-source Audible downloader and decrypter (.m4b / .m4a / .mp3 / .aax) adapted for macOS via a local .NET web server. For personal archiving of your own audiobooks only.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" data-close="modalAbout" data-i18n="closeBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
