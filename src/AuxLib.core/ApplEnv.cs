@@ -30,7 +30,7 @@ namespace core.audiamus.aux {
 
     public static string ApplName { get; } = EntryAssembly.GetName ().Name;
     public static string ApplDirectory { get; } = AppContext.BaseDirectory;
-    public static string LocalDirectoryRoot { get; } = Environment.GetFolderPath (Environment.SpecialFolder.LocalApplicationData);
+    public static string LocalDirectoryRoot { get; } = getLocalDirectoryRoot ();
     public static string LocalCompanyDirectory { get; } = Path.Combine (LocalDirectoryRoot, getCompanyFileName());
     public static string LocalApplDirectory { get; } = Path.Combine (LocalCompanyDirectory, ApplName);
     public static string SettingsDirectory { get; } = Path.Combine (LocalApplDirectory, "settings");
@@ -53,9 +53,21 @@ namespace core.audiamus.aux {
         company = "misc";
       if (company.IndexOfAny (INVALID_CHARS) >= 0)
         foreach (char c in INVALID_CHARS)
-          company.Replace (c, ' ');
+          company = company.Replace (c, ' ');
       company = company.Replace (' ', '_');
       return company;
+    }
+
+    private static string getLocalDirectoryRoot () {
+      string dir = Environment.GetFolderPath (Environment.SpecialFolder.LocalApplicationData);
+      if (!string.IsNullOrWhiteSpace (dir))
+        return dir;
+      if (OperatingSystem.IsMacOS ()) {
+        string home = Environment.GetFolderPath (Environment.SpecialFolder.UserProfile);
+        if (!string.IsNullOrWhiteSpace (home))
+          return Path.Combine (home, "Library", "Application Support");
+      }
+      return AppContext.BaseDirectory;
     }
 
 

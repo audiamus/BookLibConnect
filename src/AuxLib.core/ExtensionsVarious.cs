@@ -1,7 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Drawing;
-using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -130,7 +128,10 @@ namespace core.audiamus.aux.ex {
       return values;
     }
 
-    static readonly char[] InvalidFileNameChars = Path.GetInvalidFileNameChars ();
+    static readonly char[] InvalidFileNameChars = Path.GetInvalidFileNameChars ()
+      .Concat (new[] { ':', '\\', '/', '*', '?', '"', '<', '>', '|' })
+      .Distinct ()
+      .ToArray ();
     static readonly char[] DoubtfulFileNameChars = {
       '¡', '¢', '£', '¤', '¥', '¦', '§', '¨', '©', 'ª', '«', '¬', '®', '¯', '°', '±',
       '²', '³', '´', 'µ', '¶', '·', '¸', '¹', 'º', '»', '¼', '½', '¾', '¿', '×', '÷',
@@ -302,15 +303,22 @@ namespace core.audiamus.aux.ex {
     private const string UNC_NET = UNC_PFX + UNC;
 
     public static bool IsUnc (this string path) {
+      if (!OperatingSystem.IsWindows () || string.IsNullOrEmpty (path))
+        return false;
+
       string root = Path.GetPathRoot (path);
 
-      if (root.StartsWith (UNC_PFX))
+      if (root is not null && root.StartsWith (UNC_PFX))
         return true;
 
       return false;
     }
 
     public static string AsUncIfLong (this string path) {
+      if (string.IsNullOrEmpty (path))
+        return path;
+      if (!OperatingSystem.IsWindows ())
+        return Path.GetFullPath (path);
       if (path.IsUnc ())
         return path;
       path = Path.GetFullPath (path);
@@ -320,12 +328,14 @@ namespace core.audiamus.aux.ex {
     }
 
     public static string AsUnc (this string path) {
+      if (!OperatingSystem.IsWindows () || string.IsNullOrEmpty (path))
+        return path;
       if (path.IsUnc ())
         return path;
       else {
         string root = Path.GetPathRoot (path);
 
-        if (root.StartsWith (@"\\")) {
+        if (root is not null && root.StartsWith (@"\\")) {
           string s = path.Substring (2);
           return UNC_NET + s;
         } else
@@ -334,12 +344,14 @@ namespace core.audiamus.aux.ex {
     }
 
     public static string StripUnc (this string path) {
+      if (!OperatingSystem.IsWindows () || string.IsNullOrEmpty (path))
+        return path;
       if (!path.IsUnc ())
         return path;
       else {
         string root = Path.GetPathRoot (path);
 
-        if (root.StartsWith (UNC_NET)) {
+        if (root is not null && root.StartsWith (UNC_NET)) {
           string s = path.Substring (UNC_NET.Length);
           return @"\\" + s;
         } else
@@ -430,26 +442,36 @@ namespace core.audiamus.aux.ex {
 
   public static class ExImage {
     public static string FindImageFormat (this byte[] bytes) {
-      try {
-        using (var ms = new MemoryStream (bytes)) {
-          using (var bitmap = new Bitmap (ms)) {
-            if (bitmap.RawFormat.Equals (ImageFormat.Jpeg))
-              return ".jpg";
-            else if (bitmap.RawFormat.Equals (ImageFormat.Png))
-              return ".png";
-            else if (bitmap.RawFormat.Equals (ImageFormat.Gif))
-              return ".gif";
-            else if (bitmap.RawFormat.Equals (ImageFormat.Bmp))
-              return ".bmp";
-            else if (bitmap.RawFormat.Equals (ImageFormat.Tiff))
-              return ".tif";
-            else
-              return null;
-          }
-        }
-      } catch (Exception) {
+      if (bytes is null || bytes.Length < 2)
         return null;
-      }
+
+      if (bytes.Length >= 3 && bytes[0] == 0xFF && bytes[1] == 0xD8 && bytes[2] == 0xFF)
+        return ".jpg";
+
+      if (bytes.Length >= 8 &&
+          bytes[0] == 0x89 && bytes[1] == 0x50 && bytes[2] == 0x4E && bytes[3] == 0x47 &&
+          bytes[4] == 0x0D && bytes[5] == 0x0A && bytes[6] == 0x1A && bytes[7] == 0x0A)
+        return ".png";
+
+      if (bytes.Length >= 6 &&
+          bytes[0] == (byte)'G' && bytes[1] == (byte)'I' && bytes[2] == (byte)'F' &&
+          bytes[3] == (byte)'8' && (bytes[4] == (byte)'7' || bytes[4] == (byte)'9') && bytes[5] == (byte)'a')
+        return ".gif";
+
+      if (bytes[0] == (byte)'B' && bytes[1] == (byte)'M')
+        return ".bmp";
+
+      if (bytes.Length >= 4 &&
+          ((bytes[0] == 0x49 && bytes[1] == 0x49 && bytes[2] == 0x2A && bytes[3] == 0x00) ||
+           (bytes[0] == 0x4D && bytes[1] == 0x4D && bytes[2] == 0x00 && bytes[3] == 0x2A)))
+        return ".tif";
+
+      if (bytes.Length >= 12 &&
+          bytes[0] == (byte)'R' && bytes[1] == (byte)'I' && bytes[2] == (byte)'F' && bytes[3] == (byte)'F' &&
+          bytes[8] == (byte)'W' && bytes[9] == (byte)'E' && bytes[10] == (byte)'B' && bytes[11] == (byte)'P')
+        return ".webp";
+
+      return null;
     }
 
   }

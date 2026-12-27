@@ -49,13 +49,14 @@ namespace core.audiamus.booksdb {
       using var _ = new LogGuard (3, typeof (BookDbContext), () => $"dir={dirpath}, file={filename}");
       using var dbContext = new BookDbContext (dirpath, filename);
 
+      string dbDir = Path.GetDirectoryName (dbContext.DbPath);
+      if (!string.IsNullOrEmpty (dbDir))
+        Directory.CreateDirectory (dbDir);
+
       var pendingMigrations = await dbContext.Database.GetPendingMigrationsAsync ();
 
       if (pendingMigrations.Any ()) {
         Log (2, typeof (BookDbContext), () => $"with migrations: {pendingMigrations.Combine()}");
-
-        if (!File.Exists (dbContext.DbPath))
-          Directory.CreateDirectory (Path.GetDirectoryName (dbContext.DbPath));
 
         await backupPreviousVersionAsync (dbContext);
 
