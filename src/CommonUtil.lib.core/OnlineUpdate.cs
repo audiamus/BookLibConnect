@@ -40,8 +40,8 @@ namespace core.audiamus.util {
     PackageInfoLocal _defaultPackageInfo;
 
     static OnlineUpdate () {
-      string downloads = Environment.ExpandEnvironmentVariables (@"%USERPROFILE%\Downloads");
-      if (string.IsNullOrWhiteSpace (downloads))
+      string downloads = Path.Combine (ApplEnv.UserDirectoryRoot, "Downloads");
+      if (string.IsNullOrWhiteSpace (downloads) || !Directory.Exists (downloads))
         downloads = ApplEnv.TempDirectory;
       DownloadDir = downloads;
     }
@@ -65,6 +65,9 @@ namespace core.audiamus.util {
       Func<bool> busyCallback,
       Action<Version, string> updateNodeCallback = null
   ) {
+      if (!OperatingSystem.IsWindows ())
+        return;
+
       if (Settings.OnlineUpdate == EOnlineUpdate.no)
         return;
 
@@ -127,6 +130,9 @@ namespace core.audiamus.util {
       IInteractionCallback<InteractMessage, bool?> interactCallback, 
       Action finalCallback
     ) {
+      if (!OperatingSystem.IsWindows ())
+        return false;
+
       if (Settings.OnlineUpdate == EOnlineUpdate.no)
         return false;
 

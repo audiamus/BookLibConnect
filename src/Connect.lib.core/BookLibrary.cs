@@ -30,6 +30,7 @@ namespace core.audiamus.connect {
       new Dictionary<ProfileId, IEnumerable<Book>> ();
 
     private SynchronizationContext _syncContext;
+    private readonly object _dbSaveLock = new ();
 
     public BookLibrary (string dbDir = null) {
       _dbDir = dbDir;
@@ -210,12 +211,14 @@ namespace core.audiamus.connect {
       _syncContext.Send (saveFileNameSuffix, conversion, suffix);
 
       void saveFileNameSuffix (Conversion conversion, string suffix) {
-        using var _ = new LogGuard (4, this);
-        using var dbContext = new BookDbContext (_dbDir);
-        dbContext.Conversions.Attach (conversion);
+        lock (_dbSaveLock) {
+          using var _ = new LogGuard (4, this);
+          using var dbContext = new BookDbContext (_dbDir);
+          dbContext.Conversions.Attach (conversion);
 
-        conversion.DownloadFileName += suffix;
-        dbContext.SaveChanges ();
+          conversion.DownloadFileName += suffix;
+          dbContext.SaveChanges ();
+        }
       }
     }
 
@@ -224,13 +227,15 @@ namespace core.audiamus.connect {
       _syncContext.Send (savePersistentState, conversion, state);
 
       void savePersistentState (Conversion conversion, EConversionState state) {
-        using var _ = new LogGuard (4, this);
-        using var dbContext = new BookDbContext (_dbDir);
-        var conv = dbContext.Conversions.FirstOrDefault (c => conversion.Id == c.Id);
-        if (conv is null)
-          return;
-        updateState (conv, state, conversion);
-        dbContext.SaveChanges ();
+        lock (_dbSaveLock) {
+          using var _ = new LogGuard (4, this);
+          using var dbContext = new BookDbContext (_dbDir);
+          var conv = dbContext.Conversions.FirstOrDefault (c => conversion.Id == c.Id);
+          if (conv is null)
+            return;
+          updateState (conv, state, conversion);
+          dbContext.SaveChanges ();
+        }
       }
     }
 
@@ -238,8 +243,13 @@ namespace core.audiamus.connect {
       using var _ = new LogGuard (4, this);
       using var dbContext = new BookDbContext (_dbDir);
       Conversion saved = dbContext.Conversions.FirstOrDefault (c => c.Id == conversion.Id);
-      if (saved is not null)
+      if (saved is not null) {
         conversion.State = saved.State;
+        if (!string.IsNullOrWhiteSpace (saved.DestDirectory))
+          conversion.DestDirectory = saved.DestDirectory;
+        if (!string.IsNullOrWhiteSpace (saved.DownloadFileName))
+          conversion.DownloadFileName = saved.DownloadFileName;
+      }
     }
 
     public EConversionState GetPersistentState (Conversion conversion) {
@@ -573,6 +583,8 @@ namespace core.audiamus.connect {
       conversion.State = state;
       conversion.LastUpdate = DateTime.UtcNow;
       if (original is not null) {
+        if (!string.IsNullOrWhiteSpace (original.DestDirectory))
+          conversion.DestDirectory = original.DestDirectory;
         original.State = conversion.State;
         original.LastUpdate = conversion.LastUpdate;
         original.PersistState = conversion.State;

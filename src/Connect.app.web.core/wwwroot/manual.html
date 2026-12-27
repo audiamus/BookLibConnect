@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Book Lib Connect — Manuel utilisateur</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Book Lib Connect — Manuel utilisateur</h1>
+</header>
+<p>Book Lib Connect</p>
+<p><span id="Versionsstand"></span>Version 0.14.1</p>
+<p>User Guide</p>
+<p><span id="Copyright"></span>© 2021 – 2026 audiamus</p>
+<h1 id="overview">Overview</h1>
+<h2 id="anti-piracy-notice">Anti-Piracy Notice</h2>
+<p><em>Note that this software does <em>not</em> ‘crack’ the DRM <em>or
+circumvent it in any other way</em>. <em>T</em>h<em>e</em>
+<em>application applies account and book specific keys,</em>
+<em>retrieved directly from the Audible/Amazon server via the user’s
+personal account,</em> to decrypt the audiobook in the same manner
+<em>as</em> the official audiobook playing software does. </em></p>
+<p><em>Please only use th<em>is</em> <em>application</em> for gaining
+full access to your own <em>audiobooks</em> for
+archiving/conversion/convenience. De-<em>DRM</em>ed <em>audio</em>books
+<em>must</em> not be uploaded to open servers, torrents, or other
+methods of mass distribution. No help will be given to people doing such
+things. Authors, retailers and publishers all need to make a living, so
+that they can continue to produce <em>audio</em>books for us to
+<em>listen to and enjoy</em>.</em></p>
+<p>This blurb is borrowed from <a
+href="https://github.com/KrumpetPirate/AAXtoMP3">https://github.com/KrumpetPirate/AAXtoMP3</a>
+and <a
+href="https://apprenticealf.wordpress.com/">https://apprenticealf.wordpress.com/</a>.
+</p>
+<h2 id="features">Features</h2>
+<p>Book Lib Connect is an Audible downloader app. </p>
+<ul>
+<li>Direct download from the Amazon/Audible server.</li>
+<li>Sign-in via standard web browser to register a “device”, app will
+not see user’s credentials.</li>
+<li>List your book library and select titles for download.</li>
+<li>Download your books and convert to plain .m4b files.</li>
+<li>Detailed progress monitoring.</li>
+<li>Optionally export as .aax files for AAX Audio Converter 1
+compatibility.</li>
+</ul>
+<p><em>Originally, <em>Book Lib Connect</em> was conceived as a
+temporary <em>or</em> preview project, with its features intended to be
+integrated into <em>some</em> future <em>AAX Audible Converter 2</em>.
+However, after several years of sustained popularity, <em>Book Lib
+Connect</em> now appears set to remain an independent product for the
+foreseeable future.</em></p>
+<h2 id="system-environment">System Environment</h2>
+<p>AAX Audio Converter will run on Windows 64bit.</p>
+<p>The application requires .Net 8 64 bit to be installed. On Windows 10
+and 11 systems this should normally be the case, if the system is kept
+up to date.</p>
+<p>If not, the app will prompt you for downloading .Net 8 and open the
+link in your default web browser. From the many options, pick<strong>
+.Net 8 Runtime x64 for Windows desktop</strong>.</p>
+<h1 id="usage">Usage</h1>
+<p>The app should be ready for use after completing the start-up wizard
+on the first launch of the app. Settings can be changed later.</p>
+<p><em><strong>Note:</strong> the initial start can be rather slow,
+depending on your machine, your network connection and the size of your
+book library.</em></p>
+<p>Basic workflow:</p>
+<ol type="1">
+<li>Open the <a href="#anchor">Library list window</a> and select books
+for download: [Download] button</li>
+<li>Start the download/decrypt/export process: [Run] button. </li>
+</ol>
+<h2 id="new-profile-dialog"><span id="anchor-1"></span>New profile
+dialog</h2>
+<p><em>This dialog is part of the start-up wizard procedure and can also
+be called later to create additional profiles. </em></p>
+<ol type="1">
+<li>Select the region for your account. Audible has several regions
+around the world. Pick the one for your Amazon/Audible account where you
+have your subscription. If your Audible account predates Amazon (US, UK,
+DE only) and you still use it, click the checkbox.</li>
+<li>Click the button to let the app create an initial URL for
+Amazon/Audible.</li>
+<li>Click the button to open that URL in your default web browser or
+copy/paste the URL into any other web browser.</li>
+<li><p>Follow the Amazon/Audible login instructions in your browser.
+Sign in with the credentials for your account. Solve any captchas and
+confirm your identity if Amazon sends you a 2-factor-authentication
+message.</p>
+<p><em><em><strong>Note</strong>: </em>Since the sign-in procedure is
+external to the app, the app will not get to know your account
+credentials.</em></p></li>
+<li><p>You will not get a login confirmation, instead Amazon will
+display a page claiming that the page you are looking for does not exist
+and offers you a link to somewhere else: </p>
+<p>Looking for Something? We're sorry. The Web address you entered is
+not a functioning page on our site. Go to Amazon.com's Home Page</p>
+<p>However, the page you are looking at is the one wanted. Copy the URL
+of that page from your browser into the empty text box in the profile
+dialog.</p></li>
+<li>The app will parse the URL, and if it finds the expected access
+token, will try to register a <em>device</em> for it. This app emulates
+the Audible iPhone app and the device registered will appear as iPhone
+in your Amazon/Audible account. If successful, the dialog will show the
+account name, the region selected before and the name of the registered
+device.</li>
+<li>The app will save the access data for the device registered for
+future use. Since the data contains sensitive information, like the
+access token and a private key, the saved data will be encrypted by
+default. </li>
+<li>The app will offer you to set an alias name for your account, in a
+separate dialog. Depending on context and settings, this may happen now
+or later, when you access your library the first time.</li>
+</ol>
+<h2 id="library-list-window"><span id="anchor"></span>Library list
+window</h2>
+<p>Click the [Download] button in the main window to to open a new
+window with your library. It may take a while to load and fill.</p>
+<ul>
+<li>Each book row starts with an icon indicating the current state,
+whether remote, downloaded, unlocked or converted. The icons should be
+self-explaining.</li>
+<li>All columns in the list are sortable.</li>
+<li>Select any single row for further information on a book.</li>
+<li>To mark books for download, select the rows and click [Add Selected]
+</li>
+<li>The marked books will appear in the book list in the main window.
+</li>
+<li>For multi-part books and if multi-part download has been enabled in
+the settings, the main window book list will show one row for each
+part.</li>
+</ul>
+<h3 id="update-and-resynchronization-of-library">Update and
+resynchronization of library</h3>
+<p>[Resync] will synchronize the local database for the current profile
+with the library on the Audible server. </p>
+<ul>
+<li>This will add books found on the server, but not currently in the
+local database. It will also remove books no longer found on the server.
+However, those books will not actually be deleted from the database, but
+marked as deleted instead. If they have not been downloaded/converted,
+their state will be set to “unknown”. </li>
+</ul>
+<ul>
+<li>If the setting <a href="#anchor-2">Auto update book lib</a> is not
+active, [Resync] will alternatively allow to be run as a quick update
+that only looks for new books since the last purchase. </li>
+</ul>
+<p>Synchronization may take some time, particularly if run in full
+resynchronization mode. </p>
+<h2 id="download-decrypt-and-export">Download, decrypt and export</h2>
+<ol type="1">
+<li>In the main window, select the books you want to process. Initially,
+all books in the main window list will be selected.</li>
+<li>Click [Run] to start the process. Progress will be shown with the
+progress bars and the icons for each book or part.</li>
+<li>If export is enabled in the settings, the final state will become
+“exported”, indicated as a mauve check-mark (After integration into AAX
+Audio Converter, the check-mark will be green instead.) Without export,
+the final state will be unlocked.</li>
+<li>Unlocked books will be found in the Download folder, exported books
+in the Export folder.</li>
+</ol>
+<h1 id="settings">Settings</h1>
+<h2 id="profile-settings">Profile settings: </h2>
+<p>Click the [Profiles] button to open the manage profiles dialog.</p>
+<h3 id="manage-profiles-dialog">Manage profiles dialog</h3>
+<p>You can create more than one profile, for a different region or a
+different account. But you can only have one profile for any
+account/region combination.</p>
+<p>Only one profile can be active at a time. To switch the profile,
+select the profile from the drop down list.</p>
+<p>Click [Add new ...] to create an additional profile, see <a
+href="#anchor-1">above</a>.</p>
+<p>The account alias or display name for a profile can be changed. This
+will only affect the profile name shown in the Download window and in
+the log files and not affect any configuration data for accessing the
+Audible servers. Select the profile in the drop down list, click [Rename
+…] and set a new alias/display name in the next dialog. The
+alias/display name must be unique.</p>
+<p>You can also remove an existing profile. Select the profile in the
+drop down list and click [Remove ...]. However, removing a profile only
+removes it locally. You should delete any device no longer needed on the
+Amazon website, under the account management options.</p>
+<p>The configuration data with all your profiles is sensitive
+information. Leave the encryption on, in almost any case, unless you are
+absolutely sure what you are doing. </p>
+<p><em><strong>Important: <em><strong>Never share your profile
+configuration with anyone</strong></em>. </strong></em></p>
+<h2 id="download-settings">Download settings</h2>
+<h4 id="auto-connect">Auto connect </h4>
+<p>Determines whether the access token for the current profile and the
+associated device will be refreshed on program start. If not set,
+refreshing will only be triggered if a server call explicitly requires
+this token. As of version 0.7, the default is false.</p>
+<h4 id="auto-update-book-lib"><span id="anchor-2"></span>Auto update
+book lib</h4>
+<p>Determines whether the local book list (which is stored in an SQLite
+database) is updated on program start. If not set it can be updated with
+the [Resync] command in the <a href="#anchor">Library list window</a>.
+In both cases updating may take a while, especially when using the
+profile for the fist time.</p>
+<h4 id="auto-open-download-dialog">Auto open download dialog</h4>
+<p>Saves you the extra button click if set.</p>
+<h4 id="keep-encrypted-files">Keep encrypted files</h4>
+<p>The download process will automatically decrypt the books. As all
+metadata will be left untouched by this step there is usually no need to
+keep the encrypted files.</p>
+<h4 id="audio-download-quality">Audio download quality</h4>
+<p>The desired audio quality for the book, as defined by Audible. This
+will affect sample rate and bit rate of the downloaded audio file. The
+actual quality will depend on the book. The default is better quality
+which Audible defines as “High”. Maximum observed quality has been 44.1
+kHz with 128 kbit/s and minimum 22.05 kHz with 32 kbit/s.</p>
+<p>If the desired quality is changed after a book has been downloaded
+and the book is selected anew, it will only be downloaded again if the
+new setting is higher (or the downloaded book has been removed from the
+download and export destination folders). </p>
+<p><em><em><strong>Note </strong><strong>1</strong></em>: The audio
+quality can always been lowered with AAX Audio Converter. </em></p>
+<p><em><em><strong>Note </strong><strong>2</strong></em>:
+<em>Originally, there were four quality settings: low, normal, high and
+extreme</em>. <em>After a change to the Audible API, only normal and
+high remain as of July 2022.</em></em></p>
+<h4 id="multi-part-download">Multi-part download</h4>
+<p>If set, all books offered as multi-part downloads will be downloaded
+by part. </p>
+<h4 id="adult-products">Adult products</h4>
+<p>A filter to show or hide books designated by Audible for an adult
+audience.</p>
+<h4 id="initial-sorting">Initial sorting</h4>
+<p>Determines how columns are sorted in the initial view of the <a
+href="#anchor">Library list window</a>. Date stands for purchase date.
+If two columns are shown in an option it means sorting by 1<sup>st
+</sup>column first, then by 2<sup>nd</sup> column. Sorting order is
+ascending, except for date where it is descending (most recent first)
+</p>
+<h4 id="hide-unavailable">Hide unavailable</h4>
+<p>A filter to show or hide books that have not been downloaded which
+are no longer in the user’s Audible library (e.g. returned books) but
+are still listed in the local database.</p>
+<h4 id="download-folder">Download folder</h4>
+<p>Where your downloaded books end up. Default is </p>
+<p>&lt;user&gt;\Music\Audible\Download </p>
+<h2 id="export-settings">Export settings</h2>
+<h4 id="export-as-.aax">Export as .aax</h4>
+<p>Export is an option for compatibility with current AAX Audio
+Converter (version 1.*). The unlocked books will be in plain M4B format
+(MP4 audiobook) and can be played with a vast variety of players. You
+can further process them with AAX Audio Converter, to convert to MP3,
+apply splitting or alter meta data.</p>
+<p>For this the .m4b files are simply copied as file type .aax, and
+additional meta data is extracted from the local database and saved as
+.json files, for chapter names and series information. AAX Audio
+Converter will use such meta data if available. </p>
+<p><em><em><strong>Note</strong></em>: Since these are pseudo .aax files
+with plain audio, no activation code is needed for AAX Audio Converter.
+If AAX Audio Converter asks for a code, any dummy code will do.
+</em></p>
+<h4 id="export-folder">Export folder</h4>
+<p>Where your exported books end up. Default is </p>
+<p>&lt;user&gt;\Music\Audible\Export</p>
+<h1 id="log-files">Log files</h1>
+<p>To track down unexpected behaviour, Book Lib Connect can write log
+and temp files. The log will record essential processing steps. </p>
+<p><em><strong>Privacy note: </strong></em></p>
+<p><em>Log <em>and temp </em>files are plain text files. The files are
+stored locally, the program does <em>not</em> upload them anywhere.
+</em></p>
+<p><em>The log <em>and temp </em>files will contain potentially
+sensitive data: </em></p>
+<ul>
+<li><em>Full path for input, output and temporary files. However, if the
+path starts with the user’s default profile, the user name will be
+substituted with “USER”. </em></li>
+<li><em>Book meta data, like author/narrator name and book title..
+</em></li>
+<li><em>Access tokens.</em></li>
+</ul>
+<p><em>Temp files may contain full registration data and full library
+meta data (but never user credentials because the app does not know
+them.)</em></p>
+<h2 id="logging">Logging</h2>
+<p>Logging is enabled by default. Default log level is 3.</p>
+<p>To change the log level, either start the app with an additional
+program argument or modify appsettings.json.</p>
+<p>Depending on log level, the app will also write a number of temporary
+plain text or json files. </p>
+<h3 id="program-argument">Program argument</h3>
+<p>To modify logging, the app has to be started with an additional
+program argument, with the numerical parameter specifying the log level
+between 0 (off) and 4 (maximum). Level 4 additionally logs http request
+and response details. </p>
+<p>-Log=3</p>
+<p>The argument can be passed from a Command or PowerShell window or
+from a Windows desktop shortcut.</p>
+<p>From a Command window:</p>
+<p>"C:\Program Files\audiamus\Book Lib Connect\BookLibConnect.exe"
+-Log=3</p>
+<p>From a PowerShell window:</p>
+<p>cd 'C:\Program Files\audiamus\Book Lib Connect'<br />
+.\BookLibConnect.exe -Log=3</p>
+<h2 id="appsettings.json">Appsettings.json</h2>
+<p>Alternatively, the log level can be set by editing the app settings
+file:</p>
+<p>C:\Program Files\audiamus\Book Lib Connect\appsettings.json</p>
+<p>Set to null (not 0) for default:</p>
+<p>{</p>
+<p> "LogLevel": 3</p>
+<p>} </p>
+<h2 id="log-and-temporary-files">Log and temporary files</h2>
+<p>All log files will be saved to this folder:</p>
+<p>C:\Users\&lt;User&gt;\AppData\Local\audiamus\BookLibConnect\log</p>
+<p>The files have the following naming scheme:</p>
+<p>BookLibConnect_&lt;year&gt;-&lt;month&gt;-&lt;day&gt;_&lt;nnn&gt;.log</p>
+<p>Example:</p>
+<p>BookLibConnect_2021-12-03_001.log</p>
+<p>A new log file will be created for every start of Book Lib
+Connect.</p>
+<p>Log entries in the file are single line messages, with timestamp,
+thread ID, class and method name, and a message text, usually with
+parameters.</p>
+<p>All temporary files are written to </p>
+<p>C:\Users\&lt;User&gt;\AppData\Local\audiamus\BookLibConnect\tmp</p>
+<p>Log files usually list the names of temporary files when written.</p>
+<h2 id="log-and-temporary-file-maintenance">Log and temporary file
+maintenance</h2>
+<p>Log and temporary files are maintained automatically and older files
+will be deleted if the number of files, total file size or file age
+exceed preset thresholds. The files can also be deleted manually if no
+longer needed. </p>
+<p><strong>Do not delete any other files and folders in:</strong></p>
+<p>C:\Users\&lt;User&gt;\AppData\Local\audiamus\BookLibConnect\</p>
+<h1 id="release-notes">Release Notes</h1>
+<h4 id="version-0.14.1-102026">Version 0.14.1 (10/2026)</h4>
+<ul>
+<li>A new version can show a message box with an update note, if
+provided by the download server.</li>
+<li>“License denied” reasons are now shown in the log file
+directly.</li>
+</ul>
+<h4 id="version-0.14.0-102026">Version 0.14.0 (10/2026)</h4>
+<ul>
+<li>Upgraded to .Net 8.</li>
+<li>Fix for “license denied” issue because of “throttling”. User
+profiles are now created with a different serial number generator and
+updated version numbers for the emulated app. </li>
+</ul>
+<h4 id="version-0.13.1-102023">Version 0.13.1 (10/2023)</h4>
+<ul>
+<li>Fix: Adding chapters to a book could cause a database constraint
+violation, if decryption finished at the same time. Database updates
+here are now channelled to the main thread. </li>
+</ul>
+<h4 id="version-0.13-092023">Version 0.13 (09/2023)</h4>
+<ul>
+<li>Added Audible region “Brazil”.</li>
+<li>More log output when changing profile.</li>
+</ul>
+<h4 id="version-0.12-032023">Version 0.12 (03/2023)</h4>
+<ul>
+<li>Option to change the alias/display name for an existing
+profile.</li>
+</ul>
+<h4 id="version-0.11-112022">Version 0.11 (11/2022)</h4>
+<ul>
+<li>No longer expect website_cookies from authorization response, to
+address issue with pre-Amazon accounts.</li>
+<li>Fix “.” (dot/full stop/period) handling in book titles. Generated
+file names with multiple dots will now be processed in full.</li>
+<li>The state icons in the data grid views now come with a tooltip.</li>
+<li>Log extended exception message for database update errors. </li>
+<li>Additional product filter to enforce uniqueness when downloading a
+larger library with multiple server calls. </li>
+</ul>
+<h4 id="version-0.10-072022">Version 0.10 (07/2022)</h4>
+<ul>
+<li>After Audible API change: Download quality choices reduced to
+two.</li>
+<li>Option to hide books not downloaded that are no longer in Audible
+server library but still in local database.</li>
+</ul>
+<h4 id="version-0.9-072022">Version 0.9 (07/2022)</h4>
+<ul>
+<li>All Audible API JSON scalar fields are now nullable, to allow
+incomplete responses.</li>
+<li>A null response to an Audible API library call no longer marks books
+as deleted. </li>
+<li>Migrated to .Net 6.</li>
+</ul>
+<h4 id="version-0.8-042022">Version 0.8 (04/2022)</h4>
+<ul>
+<li>Better diagnostics for device registration issues with pre-Amazon
+accounts. </li>
+<li>Another low level copying fix for Unicode filenames. </li>
+<li>Explicit hint in the New profile dialog on what the successful login
+page will look like. </li>
+</ul>
+<h4 id="version-0.7-042022">Version 0.7 (04/2022)</h4>
+<ul>
+<li>Device registration modified for pre-Amazon accounts. </li>
+<li>Access token update policy modified.</li>
+<li><p>Bugfixes:</p>
+<ul>
+<li>Reading/writing configuration,</li>
+<li>tmp/log file maintenance.</li>
+</ul></li>
+</ul>
+<h4 id="version-0.6-032022">Version 0.6 (03/2022)</h4>
+<ul>
+<li>Resynchronization: Removing and readding books is
+profile-specific.</li>
+<li>AAXC and MB4 file names get a “stereo”/”mono” suffix.</li>
+<li>Export enhancement for multi-part books with hierarchical chapter
+structure: Flattened chapter meta data will not repeat short chapters
+from previous parts (with conservative criteria).</li>
+<li>Low level copying during export uses Unicode filenames and has
+better error detection. </li>
+<li>A few additional log entries.</li>
+</ul>
+<h4 id="version-0.5.1-022022">Version 0.5.1 (02/2022)</h4>
+<ul>
+<li>Fix for Japanese region URL.</li>
+<li>Cosmetic: Alignment of GUI elements. </li>
+</ul>
+<h4 id="version-0.5-022022">Version 0.5 (02/2022)</h4>
+<ul>
+<li>Selectable desired audio quality for the book download. (Actual
+download quality will depend on book.)</li>
+<li>Support for virtual environments where not all underlying hardware
+information is passed through. (Hardware IDs are used to encrypt profile
+configuration data which contains sensitive information.) </li>
+<li><p>Local database maintenance:</p>
+<ul>
+<li>If a new version of Book Lib Connect has to modify the existing data
+base structure, a backup copy is created before such migrations are
+applied.</li>
+<li>After migrations have been applied, unused data space will be
+released, to make the database file smaller.</li>
+</ul></li>
+<li><p>Log and temp file maintenance:</p>
+<ul>
+<li>Older log and temp files will now automatically be deleted, if the
+number of files, their total size or the file age exceed preset
+thresholds. </li>
+</ul></li>
+<li>Log entries for the new features.</li>
+</ul>
+<h4 id="version-0.4-022022">Version 0.4 (02/2022)</h4>
+<ul>
+<li>Explicit resynchronization function to update local database from
+the Audible server.</li>
+<li>Bugfix: Updating the local database from the server by purchase date
+is now specific to the current profile.</li>
+<li>The book list in the main window can now be scrolled while books are
+being processed, to enable watching the current state for each book in a
+longer list.</li>
+<li>Adjustments to the structure of GUI elements for better support of
+High DPI monitor modes.</li>
+<li>More detailed log output if server calls fail.</li>
+<li>Minor fixes and enhancements.</li>
+</ul>
+<h4 id="version-0.3-022022">Version 0.3 (02/2022)</h4>
+<ul>
+<li>Using a patched version of AAXClean to fix chapter order issue.</li>
+<li><p>Additional confirmation message box, if previously downloaded
+files are missing.</p>
+<ul>
+<li>With log entries.</li>
+</ul></li>
+<li>Optimized JSON output, omitting null values.</li>
+<li>Minor fixes, typos and enhancements.</li>
+</ul>
+<h4 id="version-0.2-012022">Version 0.2 (01/2022)</h4>
+<ul>
+<li>Support for hierarchical chapter structures.</li>
+<li>Warning message for unencrypted configuration.</li>
+</ul>
+<h4 id="version-0.1.2-012022">Version 0.1.2 (01/2022)</h4>
+<ul>
+<li>Logging: Can save book license response – with chapters – to temp
+files, log level 3.</li>
+</ul>
+<h4 id="version-0.1.1-012022">Version 0.1.1 (01/2022)</h4>
+<ul>
+<li>Bugfix for non-numeric sequence ID in titles of a book series.</li>
+<li>Minor enhancements.</li>
+</ul>
+<h4 id="version-0.1-012022">Version 0.1 (01/2022)</h4>
+<ul>
+<li>Initial Release.</li>
+</ul>
+</body>
+</html>

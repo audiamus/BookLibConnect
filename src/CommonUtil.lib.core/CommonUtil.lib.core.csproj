@@ -12,7 +12,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\AuxLib.core\AuxLib.core.csproj" />
-    <ProjectReference Include="..\AuxWin32Lib.core\AuxWin32Lib.core.csproj" />
     <ProjectReference Include="..\TreeDecomposition.core\TreeDecomposition.core.csproj" />
   </ItemGroup>
 

@@ -1,242 +1,137 @@
 ﻿using System;
 using System.Management;
+using System.Runtime.Versioning;
+using core.audiamus.sysmgmt;
 
 /// <summary>
 /// https://ourcodeworld.com/articles/read/314/how-to-retrieve-the-motherboard-information-with-c-sharp-in-winforms
 /// </summary>
 static public class MotherboardInfo {
-  private static ManagementObjectSearcher baseboardSearcher = new ManagementObjectSearcher ("root\\CIMV2", "SELECT * FROM Win32_BaseBoard");
-  private static ManagementObjectSearcher motherboardSearcher = new ManagementObjectSearcher ("root\\CIMV2", "SELECT * FROM Win32_MotherboardDevice");
+  [SupportedOSPlatform ("windows")]
+  private static ManagementObjectSearcher createBaseboardSearcher () =>
+    new ManagementObjectSearcher ("root\\CIMV2", "SELECT * FROM Win32_BaseBoard");
+
+  [SupportedOSPlatform ("windows")]
+  private static ManagementObjectSearcher createMotherboardSearcher () =>
+    new ManagementObjectSearcher ("root\\CIMV2", "SELECT * FROM Win32_MotherboardDevice");
+
+  [SupportedOSPlatform ("windows")]
+  private static string queryBaseboardString (string property) {
+    try {
+      using var searcher = createBaseboardSearcher ();
+      foreach (ManagementObject queryObj in searcher.Get ()) {
+        return queryObj[property]?.ToString ();
+      }
+      return string.Empty;
+    } catch (Exception) {
+      return string.Empty;
+    }
+  }
+
+  [SupportedOSPlatform ("windows")]
+  private static bool queryBaseboardBool (string property) {
+    try {
+      using var searcher = createBaseboardSearcher ();
+      foreach (ManagementObject queryObj in searcher.Get ()) {
+        return queryObj[property]?.ToString () == "True";
+      }
+      return false;
+    } catch (Exception) {
+      return false;
+    }
+  }
+
+  [SupportedOSPlatform ("windows")]
+  private static string queryMotherboardString (string property) {
+    try {
+      using var searcher = createMotherboardSearcher ();
+      foreach (ManagementObject queryObj in searcher.Get ()) {
+        return queryObj[property]?.ToString ();
+      }
+      return string.Empty;
+    } catch (Exception) {
+      return string.Empty;
+    }
+  }
 
   static public string Availability {
     get {
-      try {
-        foreach (ManagementObject queryObj in motherboardSearcher.Get ()) {
-          return GetAvailability (int.Parse (queryObj["Availability"]?.ToString ()));
-        }
+      if (!OperatingSystem.IsWindows ())
         return string.Empty;
+      try {
+        string raw = queryMotherboardString ("Availability");
+        if (string.IsNullOrEmpty (raw))
+          return string.Empty;
+        return GetAvailability (int.Parse (raw));
       } catch (Exception) {
         return string.Empty;
       }
     }
   }
 
-  static public bool HostingBoard {
-    get {
-      try {
-        foreach (ManagementObject queryObj in baseboardSearcher.Get ()) {
-          if (queryObj["HostingBoard"]?.ToString () == "True")
-            return true;
-          else
-            return false;
-        }
-        return false;
-      } catch (Exception) {
-        return false;
-      }
-    }
-  }
+  static public bool HostingBoard =>
+    OperatingSystem.IsWindows () && queryBaseboardBool ("HostingBoard");
 
   static public string InstallDate {
     get {
-      try {
-        foreach (ManagementObject queryObj in baseboardSearcher.Get ()) {
-          return convertToDateTime (queryObj["InstallDate"]?.ToString ());
-        }
+      if (!OperatingSystem.IsWindows ())
         return string.Empty;
+      try {
+        return convertToDateTime (queryBaseboardString ("InstallDate"));
       } catch (Exception) {
         return string.Empty;
       }
     }
   }
 
-  static public string Manufacturer {
-    get {
-      try {
-        foreach (ManagementObject queryObj in baseboardSearcher.Get ()) {
-          return queryObj["Manufacturer"]?.ToString ();
-        }
-        return string.Empty;
-      } catch (Exception) {
-        return string.Empty;
-      }
-    }
-  }
+  static public string Manufacturer =>
+    OperatingSystem.IsWindows () ? queryBaseboardString ("Manufacturer") : string.Empty;
 
-  static public string Model {
-    get {
-      try {
-        foreach (ManagementObject queryObj in baseboardSearcher.Get ()) {
-          return queryObj["Model"]?.ToString ();
-        }
-        return string.Empty;
-      } catch (Exception) {
-        return string.Empty;
-      }
-    }
-  }
+  static public string Model =>
+    OperatingSystem.IsWindows () ? queryBaseboardString ("Model") : string.Empty;
 
-  static public string PartNumber {
-    get {
-      try {
-        foreach (ManagementObject queryObj in baseboardSearcher.Get ()) {
-          return queryObj["PartNumber"]?.ToString ();
-        }
-        return string.Empty;
-      } catch (Exception) {
-        return string.Empty;
-      }
-    }
-  }
+  static public string PartNumber =>
+    OperatingSystem.IsWindows () ? queryBaseboardString ("PartNumber") : string.Empty;
 
-  static public string PNPDeviceID {
-    get {
-      try {
-        foreach (ManagementObject queryObj in motherboardSearcher.Get ()) {
-          return queryObj["PNPDeviceID"]?.ToString ();
-        }
-        return string.Empty;
-      } catch (Exception) {
-        return string.Empty;
-      }
-    }
-  }
+  static public string PNPDeviceID =>
+    OperatingSystem.IsWindows () ? queryMotherboardString ("PNPDeviceID") : string.Empty;
 
-  static public string PrimaryBusType {
-    get {
-      try {
-        foreach (ManagementObject queryObj in motherboardSearcher.Get ()) {
-          return queryObj["PrimaryBusType"]?.ToString ();
-        }
-        return string.Empty;
-      } catch (Exception) {
-        return string.Empty;
-      }
-    }
-  }
+  static public string PrimaryBusType =>
+    OperatingSystem.IsWindows () ? queryMotherboardString ("PrimaryBusType") : string.Empty;
 
-  static public string Product {
-    get {
-      try {
-        foreach (ManagementObject queryObj in baseboardSearcher.Get ()) {
-          return queryObj["Product"]?.ToString ();
-        }
-        return string.Empty;
-      } catch (Exception) {
-        return string.Empty;
-      }
-    }
-  }
+  static public string Product =>
+    OperatingSystem.IsWindows () ? queryBaseboardString ("Product") : string.Empty;
 
-  static public bool Removable {
-    get {
-      try {
-        foreach (ManagementObject queryObj in baseboardSearcher.Get ()) {
-          if (queryObj["Removable"]?.ToString () == "True")
-            return true;
-          else
-            return false;
-        }
-        return false;
-      } catch (Exception) {
-        return false;
-      }
-    }
-  }
+  static public bool Removable =>
+    OperatingSystem.IsWindows () && queryBaseboardBool ("Removable");
 
-  static public bool Replaceable {
-    get {
-      try {
-        foreach (ManagementObject queryObj in baseboardSearcher.Get ()) {
-          if (queryObj["Replaceable"]?.ToString () == "True")
-            return true;
-          else
-            return false;
-        }
-        return false;
-      } catch (Exception) {
-        return false;
-      }
-    }
-  }
+  static public bool Replaceable =>
+    OperatingSystem.IsWindows () && queryBaseboardBool ("Replaceable");
 
-  static public string RevisionNumber {
-    get {
-      try {
-        foreach (ManagementObject queryObj in motherboardSearcher.Get ()) {
-          return queryObj["RevisionNumber"]?.ToString ();
-        }
-        return string.Empty;
-      } catch (Exception) {
-        return string.Empty;
-      }
-    }
-  }
+  static public string RevisionNumber =>
+    OperatingSystem.IsWindows () ? queryBaseboardString ("RevisionNumber") : string.Empty;
 
-  static public string SecondaryBusType {
-    get {
-      try {
-        foreach (ManagementObject queryObj in motherboardSearcher.Get ()) {
-          return queryObj["SecondaryBusType"]?.ToString ();
-        }
-        return string.Empty;
-      } catch (Exception) {
-        return string.Empty;
-      }
-    }
-  }
+  static public string SecondaryBusType =>
+    OperatingSystem.IsWindows () ? queryBaseboardString ("SecondaryBusType") : string.Empty;
 
   static public string SerialNumber {
     get {
-      try {
-        foreach (ManagementObject queryObj in baseboardSearcher.Get ()) {
-          return queryObj["SerialNumber"]?.ToString ();
-        }
-        return string.Empty;
-      } catch (Exception) {
-        return string.Empty;
-      }
+      if (OperatingSystem.IsMacOS ())
+        return MacHardwareInfo.PlatformUuid;
+      if (OperatingSystem.IsWindows ())
+        return queryBaseboardString ("SerialNumber");
+      return string.Empty;
     }
   }
 
-  static public string Status {
-    get {
-      try {
-        foreach (ManagementObject querObj in baseboardSearcher.Get ()) {
-          return querObj["Status"]?.ToString ();
-        }
-        return string.Empty;
-      } catch (Exception) {
-        return string.Empty;
-      }
-    }
-  }
+  static public string Status =>
+    OperatingSystem.IsWindows () ? queryBaseboardString ("Status") : string.Empty;
 
-  static public string SystemName {
-    get {
-      try {
-        foreach (ManagementObject queryObj in motherboardSearcher.Get ()) {
-          return queryObj["SystemName"]?.ToString ();
-        }
-        return string.Empty;
-      } catch (Exception) {
-        return string.Empty;
-      }
-    }
-  }
+  static public string SystemName =>
+    OperatingSystem.IsWindows () ? queryBaseboardString ("SystemName") : string.Empty;
 
-  static public string Version {
-    get {
-      try {
-        foreach (ManagementObject queryObj in baseboardSearcher.Get ()) {
-          return queryObj["Version"]?.ToString ();
-        }
-        return string.Empty;
-      } catch (Exception) {
-        return string.Empty;
-      }
-    }
-  }
+  static public string Version =>
+    OperatingSystem.IsWindows () ? queryBaseboardString ("Version") : string.Empty;
 
   private static string GetAvailability (int availability) {
     switch (availability) {

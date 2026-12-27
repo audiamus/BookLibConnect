@@ -34,11 +34,38 @@ Use the [Discussions](https://github.com/audiamus/BookLibConnect/discussions) an
 Be cautious with uploading log files to these sections as they may contain sensitive data.   
 
 ## Dependencies
-Book Lib Connect will run on Windows 64bit. 
+Book Lib Connect will run on Windows 64bit and macOS (Apple Silicon `arm64` & Intel `x64`).
 
-The application requires .Net 8 64 bit to be installed. On Windows 10/11 systems this should normally be the case, if the system is kept up to date.
+### Windows
+The Windows desktop application requires .Net 8 64 bit to be installed. On Windows 10/11 systems this should normally be the case, if the system is kept up to date.
 If not, the app will prompt you for downloading .Net 8 and open the link in your default web browser. From the many options, pick 
 **.Net 8 Runtime x64 for _Windows desktop_**.
+
+### macOS Support
+The macOS edition (`src/BookLibConnect.mac.sln` + `src/Connect.app.web.core`) runs the full C#/.NET core engine (Audible OAuth, SQLite library database, in-process `AAXClean` `.aaxc` → `.m4b` decryption, automatic Apple Music-compatible `.m4a`/`.mp3` chapter album output via `ffmpeg` while keeping `.m4b`, and `.aax` export) behind a local web server bound strictly to `127.0.0.1` that opens automatically in your default browser.
+
+#### Prerequisites
+Install the .NET SDK (and `ffmpeg` for automatic `.m4a` / `.mp3` album output) via Homebrew:
+```bash
+brew install dotnet ffmpeg
+```
+
+#### Build & Launch `BookLibConnect.app`
+```bash
+./scripts/build-macos-app.sh
+open dist/BookLibConnect.app
+```
+The generated `dist/BookLibConnect.app` bundle is self-contained (native `osx-arm64` on Apple Silicon or `osx-x64` on Intel) and can be moved to `/Applications`. Re-opening the app while it is already running simply opens the active browser UI. Use the **Quitter** button in the top-right corner of the web interface to shut down the local server cleanly.
+
+#### Run directly with `dotnet`
+```bash
+dotnet run --project src/Connect.app.web.core/Connect.app.web.core.csproj
+```
+Optional flags: `--no-browser`, `--port <number>`, `--self-test`.
+
+#### Data & Output Locations on macOS
+- Configuration, SQLite database, cover images & logs: `~/Library/Application Support/audiamus/BookLibConnect/` (or `~/.local/share/audiamus/BookLibConnect/` depending on .NET environment)
+- Default downloads & exports: `~/Music/Audible/Download` and `~/Music/Audible/Export` (selectable via native Finder dialog)
 
 ## Acknowledgments
 - [mkb79](https://github.com/mkb79/Audible) for his Python library which served as the reference implementation of the Audible API to me, straightforward and easy to follow. 
